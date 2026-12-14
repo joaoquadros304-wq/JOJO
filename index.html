@@ -6,439 +6,289 @@
   <title>Qual é o Seu Stand? | Teste Oficial de Personalidade & RPG JoJo</title>
   <style>
     :root {
-      --bg-dark: #0b0813;
-      --card-bg: #151024;
-      --card-border: #2e244d;
+      --bg-dark: #0a0812;
+      --bg-card: #151026;
+      --bg-card-hover: #1e1736;
       --gold: #f5d76e;
-      --gold-dark: #c9a227;
-      --crimson: #b91c1c;
-      --crimson-hover: #dc2626;
-      --text-main: #f3f0ff;
-      --text-muted: #a69ec4;
+      --gold-dark: #b8860b;
+      --purple: #9d4edd;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2e244d;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top, #1b1233 0%, var(--bg-dark) 75%);
       color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
+      padding: 24px 16px;
       line-height: 1.6;
-      padding: 20px;
     }
 
-    .container { max-width: 900px; margin: 0 auto; }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
 
     header {
       text-align: center;
-      padding: 30px 15px 20px;
+      margin-bottom: 32px;
     }
 
     .menacing {
-      color: #c084fc;
-      font-weight: bold;
-      letter-spacing: 6px;
-      font-size: 1.2rem;
+      color: var(--purple);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 8px;
       margin-bottom: 6px;
+      text-shadow: 0 0 12px rgba(157, 78, 221, 0.6);
     }
 
     .subtitle-top {
       text-transform: uppercase;
       letter-spacing: 3px;
-      font-size: 0.85rem;
+      font-size: 12px;
       color: var(--gold);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     h1 {
-      font-size: 2.5rem;
-      color: var(--gold);
-      text-shadow: 0 0 20px rgba(245, 215, 110, 0.3);
+      font-size: clamp(28px, 5vw, 44px);
+      background: linear-gradient(135deg, #fff5cc 0%, var(--gold) 50%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin-bottom: 12px;
     }
 
     header p {
       color: var(--text-muted);
-      max-width: 680px;
-      margin: 0 auto;
+      max-width: 640px;
+      margin: 0 auto 12px;
+      font-size: 15px;
     }
 
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 28px;
-      margin-top: 24px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+      padding: 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+      margin-bottom: 20px;
     }
 
-    .mode-grid {
+    .modes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
+      gap: 14px;
       margin: 20px 0;
     }
 
-    .mode-btn {
-      background: #1c1530;
-      border: 2px solid var(--card-border);
-      color: var(--text-main);
-      padding: 18px;
+    .mode-card {
+      background: #100c1d;
+      border: 2px solid var(--border);
       border-radius: 10px;
+      padding: 18px;
       cursor: pointer;
-      text-align: left;
       transition: all 0.2s;
     }
 
-    .mode-btn:hover, .mode-btn.active {
+    .mode-card:hover {
+      background: var(--bg-card-hover);
+      border-color: #5b4696;
+    }
+
+    .mode-card.active {
       border-color: var(--gold);
-      background: #251c40;
+      background: #1d1633;
+      box-shadow: 0 0 18px rgba(245, 215, 110, 0.2);
     }
 
-    .mode-btn strong {
-      display: block;
-      font-size: 1.05rem;
+    .mode-card h3 {
       color: var(--gold);
-      margin-bottom: 4px;
+      font-size: 16px;
+      margin-bottom: 6px;
     }
 
-    .mode-btn span {
-      font-size: 0.85rem;
+    .mode-card p {
       color: var(--text-muted);
+      font-size: 13px;
     }
 
     .btn-primary {
+      display: inline-block;
+      padding: 14px 28px;
       background: linear-gradient(135deg, var(--gold-dark), var(--gold));
-      color: #120d1d;
+      color: #120e1c;
       font-weight: 800;
       border: none;
-      padding: 14px 28px;
-      font-size: 1rem;
       border-radius: 8px;
+      font-size: 15px;
       cursor: pointer;
       text-transform: uppercase;
       letter-spacing: 1px;
-      transition: transform 0.15s, box-shadow 0.15s;
+      transition: transform 0.15s, opacity 0.15s;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(245, 215, 110, 0.35);
     }
 
-    .btn-danger {
-      background: linear-gradient(135deg, #7f1d1d, var(--crimson));
-      color: #fff;
-      font-weight: 800;
-      border: 1px solid #f87171;
-      padding: 14px 28px;
-      font-size: 1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-
-    .btn-danger:hover {
-      background: var(--crimson-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
-    }
-
-    .btn-zero {
-      background: linear-gradient(135deg, #1e293b, #334155);
-      color: #e2e8f0;
-      font-weight: 800;
-      border: 1px solid #94a3b8;
-      padding: 14px 28px;
-      font-size: 0.95rem;
-      border-radius: 8px;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: transform 0.15s;
-    }
-
-    .btn-zero:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      transform: translateY(-2px);
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
-      background: #231b3b;
-      color: var(--text-main);
-      border: 1px solid var(--card-border);
-      padding: 12px 22px;
-      font-size: 0.95rem;
+      padding: 11px 20px;
+      background: #221a3b;
+      color: var(--gold);
+      border: 1px solid var(--gold);
       border-radius: 8px;
+      font-weight: 700;
       cursor: pointer;
+      font-size: 14px;
     }
 
-    .btn-secondary:hover { border-color: var(--gold); }
+    .btn-secondary:hover {
+      background: #2d224f;
+    }
+
+    #db-status {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: var(--gold);
+    }
+
+    #db-status.error {
+      color: #f87171;
+    }
 
     .hidden { display: none !important; }
 
     /* Quiz */
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .progress-bar-bg {
-      background: #0d0917;
-      height: 10px;
-      border-radius: 999px;
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #0d0a17;
+      border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 24px;
+      margin: 12px 0 20px;
     }
 
     .progress-bar-fill {
-      background: linear-gradient(90deg, #9333ea, var(--gold));
       height: 100%;
       width: 0%;
-      transition: width 0.3s ease;
+      background: linear-gradient(90deg, var(--purple), var(--gold));
+      transition: width 0.25s ease;
     }
 
     .question-text {
-      font-size: 1.3rem;
+      font-size: 19px;
       font-weight: 600;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+      color: #fff;
     }
 
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .option-item {
-      background: #1c1530;
-      border: 1px solid var(--card-border);
-      padding: 15px 18px;
-      border-radius: 10px;
-      cursor: pointer;
+    .option-btn {
       text-align: left;
+      padding: 14px 16px;
+      background: #100c1d;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       color: var(--text-main);
-      font-size: 1rem;
+      font-size: 15px;
+      cursor: pointer;
       transition: all 0.15s;
     }
 
-    .option-item:hover {
+    .option-btn:hover {
       border-color: var(--gold);
-      background: #281e45;
+      background: #1c1530;
     }
 
-    /* Resultado */
+    /* Result */
     .sync-badge {
       display: inline-block;
       background: rgba(245, 215, 110, 0.15);
       border: 1px solid var(--gold);
       color: var(--gold);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: bold;
-      margin-bottom: 12px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 10px;
     }
 
     .stand-title {
-      font-size: 2.2rem;
+      font-size: 32px;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .stand-meta {
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      font-size: 0.95rem;
-    }
-
-    .stand-desc {
-      background: #0f0b1c;
-      padding: 16px;
-      border-radius: 10px;
-      border-left: 4px solid var(--gold);
-      margin-bottom: 20px;
+      color: #c4b5fd;
+      font-size: 14px;
+      margin-bottom: 16px;
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       gap: 10px;
-      margin-bottom: 24px;
+      margin: 18px 0;
     }
 
     .stat-box {
-      background: #1c1530;
-      padding: 12px;
-      border-radius: 8px;
-      text-align: center;
-      border: 1px solid var(--card-border);
-    }
-
-    .stat-box span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .stat-box strong {
-      font-size: 1.4rem;
-      color: var(--gold);
-    }
-
-    .compat-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-      margin-bottom: 24px;
-    }
-
-    .compat-card {
-      background: #1c1530;
-      padding: 14px;
-      border-radius: 8px;
-      border: 1px solid var(--card-border);
-    }
-
-    .action-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
-    /* RPG */
-    .rpg-setup {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-      background: #0f0b1c;
-      padding: 16px;
-      border-radius: 10px;
-      border: 1px solid var(--card-border);
-    }
-
-    .rpg-setup label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--gold);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .rpg-select, .rpg-input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--card-border);
-      background: #1c1530;
-      color: var(--text-main);
-      font-size: 0.95rem;
-    }
-
-    .rpg-hud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: space-between;
-      background: #0d0917;
-      padding: 12px 16px;
-      border-radius: 8px;
-      border: 1px solid var(--card-border);
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-    }
-
-    .cond-ileso { color: #4ade80; font-weight: bold; }
-    .cond-ferido { color: #facc15; font-weight: bold; }
-    .cond-critico { color: #fb923c; font-weight: bold; }
-    .cond-morto { color: #ef4444; font-weight: bold; }
-
-    #rpg-log {
-      height: 360px;
-      overflow-y: auto;
-      background: #090610;
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 18px;
-      margin-bottom: 14px;
-      white-space: pre-wrap;
-      line-height: 1.65;
-      font-size: 0.98rem;
-    }
-
-    .rpg-input-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .rpg-input-row input {
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .wiki-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      background: rgba(192, 132, 252, 0.15);
-      border: 1px solid #c084fc;
-      color: #e9d5ff;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-top: 6px;
-    }
-
-    /* Histórico */
-    .history-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
-      gap: 10px;
-      margin: 14px 0 18px;
-    }
-
-    .part-stat-card {
-      background: #1c1530;
-      border: 1px solid var(--card-border);
+      background: #0e0b1a;
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px;
       text-align: center;
     }
 
-    .part-stat-card strong {
+    .stat-box span {
       display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-box strong {
+      font-size: 20px;
       color: var(--gold);
-      font-size: 0.9rem;
-      margin-bottom: 4px;
     }
 
-    .history-list {
-      max-height: 280px;
-      overflow-y: auto;
+    .resonances {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .res-item {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #100c1d;
+      border-radius: 6px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
+      margin-top: 22px;
     }
-
-    .history-item {
-      background: #0f0b1c;
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-    }
-
-    .history-item.win { border-left: 4px solid #4ade80; }
-    .history-item.death { border-left: 4px solid #ef4444; }
   </style>
 </head>
 <body>
@@ -447,816 +297,258 @@
       <div class="menacing">ゴ ゴ ゴ ゴ</div>
       <div class="subtitle-top">JoJo's Bizarre Adventure</div>
       <h1>Desperte Seu Stand</h1>
-      <p>
-        Descubra qual manifestação da sua alma corresponde à sua verdadeira natureza cruzando seus 6 eixos psicológicos com o banco de dados completo das <strong>Partes 3 a 9</strong> — e sobreviva no modo <strong>RPG Sem Misericórdia</strong>.
-      </p>
+      <p>Descubra qual manifestação da sua alma corresponde à sua verdadeira natureza cruzando seus 6 eixos psicológicos com o banco de dados completo das <strong>Partes 3 a 9</strong> — ou entre direto no RPG Sandbox Infinito.</p>
     </header>
 
     <!-- TELA INICIAL -->
-    <section id="screen-start" class="card">
-      <h2 style="color: var(--gold); margin-bottom: 8px;">Escolha a Profundidade da Avaliação</h2>
-      <p id="db-status" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
-        Carregando banco de dados de Stands...
-      </p>
+    <section id="home-screen" class="card">
+      <h2 style="color: var(--gold); margin-bottom: 6px;">Escolha a Profundidade da Avaliação</h2>
+      <div id="db-status">Carregando banco de dados de Stands...</div>
 
-      <div class="mode-grid">
-        <button class="mode-btn active" data-count="60">
-          <strong>Teste Completo (60 Perguntas)</strong>
-          <span>Análise profunda e precisão máxima de sincronia.</span>
-        </button>
-        <button class="mode-btn" data-count="30">
-          <strong>Teste Médio (30 Perguntas)</strong>
-          <span>Equilíbrio ideal entre rapidez e fidelidade psicológica.</span>
-        </button>
-        <button class="mode-btn" data-count="18">
-          <strong>Teste Rápido (18 Perguntas)</strong>
-          <span>Despertar imediato com perguntas essenciais.</span>
-        </button>
+      <div class="modes-grid">
+        <div class="mode-card active" data-count="60">
+          <h3>Teste Completo (60 Perguntas)</h3>
+          <p>Análise profunda e precisão máxima de sincronia.</p>
+        </div>
+        <div class="mode-card" data-count="30">
+          <h3>Teste Médio (30 Perguntas)</h3>
+          <p>Equilíbrio ideal entre rapidez e fidelidade psicológica.</p>
+        </div>
+        <div class="mode-card" data-count="18">
+          <h3>Teste Rápido (18 Perguntas)</h3>
+          <p>Despertar imediato com perguntas essenciais.</p>
+        </div>
       </div>
 
-      <div class="action-row">
-        <button id="btn-start-quiz" class="btn-primary">Iniciar Avaliação</button>
-        <button id="btn-direct-rpg" class="btn-danger">⚔️ Ir Direto ao RPG (Escolher Stand)</button>
-        <button id="btn-zero-rpg" class="btn-zero">🧍 Começar do Zero (Humano Comum)</button>
+      <div style="text-align: center; margin-top: 18px;">
+        <button id="start-btn" class="btn-primary" disabled>Iniciar Avaliação</button>
       </div>
     </section>
 
     <!-- TELA DO QUIZ -->
-    <section id="screen-quiz" class="card hidden">
-      <div class="progress-header">
-        <span id="quiz-counter">Pergunta 1 de 60</span>
-        <span id="quiz-percent">0%</span>
+    <section id="quiz-screen" class="card hidden">
+      <div style="display: flex; justify-content: space-between; font-size: 14px; color: var(--gold);">
+        <span id="q-counter">Pergunta 1 de 60</span>
+        <span id="q-percent">0%</span>
       </div>
-      <div class="progress-bar-bg">
-        <div id="quiz-progress-fill" class="progress-bar-fill"></div>
+      <div class="progress-bar-wrap">
+        <div id="q-progress" class="progress-bar-fill"></div>
       </div>
-      <div id="quiz-question" class="question-text"></div>
-      <div id="quiz-options" class="options-list"></div>
+
+      <div id="q-text" class="question-text"></div>
+      <div id="q-options" class="options-list"></div>
     </section>
 
     <!-- TELA DE RESULTADO -->
-    <section id="screen-result" class="card hidden">
+    <section id="result-screen" class="card hidden">
       <div id="res-sync" class="sync-badge">Sincronia: 98%</div>
       <h2 id="res-name" class="stand-title">Star Platinum</h2>
       <div id="res-meta" class="stand-meta">Usuário: Jotaro Kujo • Parte 3 • Tipo: Curto Alcance</div>
-      <div id="res-desc" class="stand-desc"></div>
+      <p id="res-desc" style="color: #e5e7eb; font-size: 15px;"></p>
 
       <div id="res-stats" class="stats-grid"></div>
 
-      <h3 style="color: var(--gold); margin-bottom: 8px;">Outras Ressonâncias Compatíveis</h3>
-      <div id="res-compat" class="compat-list"></div>
-
-      <div class="action-row">
-        <button id="btn-play-rpg-result" class="btn-danger">⚔️ Jogar RPG com este Stand (Modo Letal)</button>
-        <button id="btn-copy-result" class="btn-secondary">Copiar Resultado</button>
-        <button id="btn-restart-quiz" class="btn-secondary">Refazer Teste</button>
-      </div>
-    </section>
-
-    <!-- TELA DO RPG SEM MISERICÓRDIA -->
-    <section id="screen-rpg" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <div>
-          <h2 style="color: var(--gold);">⚔️ RPG: Sobrevivência Sem Misericórdia</h2>
-          <p style="color: var(--text-muted); font-size: 0.88rem;">
-            Liberdade total de ação. Sem barra de HP. Consulta automática à <strong>JoJoWiki</strong> para poderes e universo.
-          </p>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button id="btn-toggle-history" class="btn-secondary">📜 Histórico & Placar</button>
-          <button id="btn-back-home" class="btn-secondary">Voltar ao Início</button>
-        </div>
+      <div class="resonances">
+        <h3 style="color: var(--gold); font-size: 16px;">Outras Ressonâncias Compatíveis</h3>
+        <div id="res-others"></div>
       </div>
 
-      <div class="rpg-setup">
-        <div>
-          <label for="rpg-stand-select">Seu Stand (ou Humano Comum)</label>
-          <select id="rpg-stand-select" class="rpg-select"></select>
-        </div>
-        <div>
-          <label for="rpg-part-select">Ambientação (Parte 3 a 9)</label>
-          <select id="rpg-part-select" class="rpg-select">
-            <option value="3">Parte 3: Stardust Crusaders (Rota Japão -> Egito, 1988)</option>
-            <option value="4">Parte 4: Diamond is Unbreakable (Morioh, 1999)</option>
-            <option value="5">Parte 5: Golden Wind (Itália / Passione, 2001)</option>
-            <option value="6">Parte 6: Stone Ocean (Prisão Green Dolphin, Flórida, 2011)</option>
-            <option value="7">Parte 7: Steel Ball Run (Corrida EUA, 1890)</option>
-            <option value="8">Parte 8: JoJolion (Morioh Pós-Terremoto, 2011)</option>
-            <option value="9">Parte 9: The JOJOLands (Havaí / Oahu, 2020s)</option>
-          </select>
-        </div>
-        <div>
-          <label for="rpg-provider">Provedor de IA</label>
-          <select id="rpg-provider" class="rpg-select">
-            <option value="groq">Groq API (Ultra-rápida - Requer Chave)</option>
-            <option value="pollinations">Pollinations (Grátis - Sem Chave)</option>
-          </select>
-        </div>
-        <div id="groq-key-box">
-          <label for="rpg-groq-key">Chave API Groq (Salva só no seu navegador)</label>
-          <input type="password" id="rpg-groq-key" class="rpg-input" placeholder="Cole sua chave gsk_... aqui" />
-        </div>
+      <div class="result-actions">
+        <button id="restart-btn" class="btn-secondary">Refazer Teste</button>
+        <button id="copy-btn" class="btn-secondary">Copiar Resultado</button>
       </div>
-
-      <div style="margin-bottom: 14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-        <button id="rpg-start-session-btn" class="btn-danger">Iniciar Nova Jornada Letal</button>
-        <span id="wiki-sync-status" class="wiki-badge hidden"></span>
-      </div>
-
-      <div class="rpg-hud">
-        <div><strong>Identidade:</strong> <span id="hud-stand">-</span></div>
-        <div><strong>Status:</strong> <span id="hud-stats">-</span></div>
-        <div><strong>Vitórias na Sessão:</strong> <span id="hud-wins" style="color:var(--gold);font-weight:bold;">0</span></div>
-        <div><strong>Saúde:</strong> <span id="hud-cond" class="cond-ileso">ILESO</span></div>
-      </div>
-
-      <div id="rpg-log">Configure sua identidade, escolha a Parte (3 a 9) e clique em "Iniciar Nova Jornada Letal".</div>
-
-      <div class="rpg-input-row">
-        <input type="text" id="rpg-input" class="rpg-input" placeholder="Escreva qualquer ação livremente (ex: observo o ambiente, uso meu poder, fujo...)" disabled />
-        <button id="rpg-send-btn" class="btn-primary" disabled>Agir</button>
-      </div>
-    </section>
-
-    <!-- PAINEL DE HISTÓRICO E PLACAR POR PARTE -->
-    <section id="screen-history" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-        <h2 style="color: var(--gold);">📜 Histórico de Sobrevivência (Partes 3 a 9)</h2>
-        <div style="display:flex; gap:8px;">
-          <button id="btn-clear-history" class="btn-secondary" style="border-color:#ef4444;color:#fca5a5;">Limpar Histórico</button>
-          <button id="btn-close-history" class="btn-primary">Voltar ao RPG</button>
-        </div>
-      </div>
-
-      <div id="history-part-summary" class="history-summary-grid"></div>
-
-      <div style="margin-bottom:12px;">
-        <label for="history-filter-part" style="color:var(--gold);font-size:0.85rem;margin-right:8px;">Filtrar por Parte:</label>
-        <select id="history-filter-part" class="rpg-select" style="width:auto;display:inline-block;">
-          <option value="ALL">Todas as Partes (3 a 9)</option>
-          <option value="3">Parte 3</option>
-          <option value="4">Parte 4</option>
-          <option value="5">Parte 5</option>
-          <option value="6">Parte 6</option>
-          <option value="7">Parte 7</option>
-          <option value="8">Parte 8</option>
-          <option value="9">Parte 9</option>
-        </select>
-      </div>
-
-      <div id="history-records" class="history-list"></div>
     </section>
   </div>
 
-  <!-- Bancos de Dados Externos -->
+  <!-- Bancos de dados locais -->
   <script src="perguntas.js"></script>
   <script src="stands_parte1.js"></script>
   <script src="stands_parte2.js"></script>
 
+  <!-- Lógica do Teste de Personalidade -->
   <script>
-    // ==========================================
-    // 1. UNIFICAÇÃO DO BANCO DE DADOS (const + window)
-    // ==========================================
-    let ALL_QUESTIONS = [];
-    let ALL_STANDS = [];
+    (function () {
+      let selectedCount = 60;
+      let activeQuestions = [];
+      let currentIndex = 0;
+      let userScores = [0, 0, 0, 0, 0, 0];
+      let allQuestions = [];
+      let allStands = [];
 
-    function initDatabases() {
-      // Detecta perguntas declaradas com const PERGUNTAS ou no window
-      if (typeof PERGUNTAS !== "undefined" && Array.isArray(PERGUNTAS)) {
-        ALL_QUESTIONS = PERGUNTAS;
-      } else if (Array.isArray(window.PERGUNTAS)) {
-        ALL_QUESTIONS = window.PERGUNTAS;
-      } else if (Array.isArray(window.PERGUNTAS_DB)) {
-        ALL_QUESTIONS = window.PERGUNTAS_DB;
+      function initData() {
+        const statusEl = document.getElementById("db-status");
+        const startBtn = document.getElementById("start-btn");
+
+        if (typeof PERGUNTAS !== "undefined" && Array.isArray(PERGUNTAS)) {
+          allQuestions = PERGUNTAS;
+        } else if (window.PERGUNTAS && Array.isArray(window.PERGUNTAS)) {
+          allQuestions = window.PERGUNTAS;
+        }
+
+        if (window.STANDS_DB && Array.isArray(window.STANDS_DB) && window.STANDS_DB.length) {
+          allStands = window.STANDS_DB;
+        } else {
+          const p1 = typeof STANDS_PARTE1 !== "undefined" ? STANDS_PARTE1 : [];
+          const p2 = typeof STANDS_PARTE2 !== "undefined" ? STANDS_PARTE2 : [];
+          allStands = [...p1, ...p2];
+          window.STANDS_DB = allStands;
+        }
+
+        if (!allQuestions.length || !allStands.length) {
+          statusEl.textContent = "Erro: verifique se perguntas.js, stands_parte1.js e stands_parte2.js estão na mesma pasta.";
+          statusEl.classList.add("error");
+          return;
+        }
+
+        statusEl.textContent = `Banco sincronizado: ${allStands.length} Stands e ${allQuestions.length} perguntas prontos.`;
+        startBtn.disabled = false;
       }
 
-      // Detecta Stands no window.STANDS_DB ou nas constantes STANDS_PARTE1 / STANDS_PARTE2
-      if (Array.isArray(window.STANDS_DB) && window.STANDS_DB.length > 0) {
-        ALL_STANDS = window.STANDS_DB;
-      } else {
-        const p1 = (typeof STANDS_PARTE1 !== "undefined" && Array.isArray(STANDS_PARTE1)) ? STANDS_PARTE1 : [];
-        const p2 = (typeof STANDS_PARTE2 !== "undefined" && Array.isArray(STANDS_PARTE2)) ? STANDS_PARTE2 : [];
-        ALL_STANDS = [...p1, ...p2];
-      }
-
-      const statusEl = document.getElementById("db-status");
-      if (ALL_QUESTIONS.length > 0 && ALL_STANDS.length > 0) {
-        statusEl.innerHTML = `Banco sincronizado: <strong>${ALL_STANDS.length} Stands</strong> e <strong>${ALL_QUESTIONS.length} perguntas</strong> prontas.`;
-        statusEl.style.color = "#4ade80";
-      } else {
-        statusEl.innerHTML = "Erro: verifique se perguntas.js, stands_parte1.js e stands_parte2.js estão na mesma pasta.";
-        statusEl.style.color = "#ef4444";
-      }
-
-      populateStandSelector();
-    }
-
-    function normalizeStandVector(stand) {
-      const v = stand.vetores;
-      if (Array.isArray(v) && v.length >= 6) {
-        return v.slice(0, 6);
-      }
-      if (v && typeof v === "object") {
-        return [
-          v.combate || 5,
-          v.alcance || 5,
-          v.estrategia || 5,
-          v.suporte || 5,
-          v.caos || 5,
-          Math.round(((v.combate || 5) + (v.estrategia || 5)) / 2)
-        ];
-      }
-      return [5, 5, 5, 5, 5, 5];
-    }
-
-    // ==========================================
-    // 2. LÓGICA DO TESTE DE PERSONALIDADE
-    // ==========================================
-    let selectedCount = 60;
-    let activeQuestions = [];
-    let currentQIndex = 0;
-    let userScores = [0, 0, 0, 0, 0, 0];
-    let currentResultStand = null;
-
-    document.querySelectorAll(".mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedCount = parseInt(btn.dataset.count, 10);
-      });
-    });
-
-    function showScreen(id) {
-      ["screen-start", "screen-quiz", "screen-result", "screen-rpg", "screen-history"].forEach(s => {
-        document.getElementById(s).classList.add("hidden");
-      });
-      document.getElementById(id).classList.remove("hidden");
-    }
-
-    document.getElementById("btn-start-quiz").addEventListener("click", () => {
-      if (!ALL_QUESTIONS.length || !ALL_STANDS.length) return;
-      const shuffled = [...ALL_QUESTIONS].sort(() => Math.random() - 0.5);
-      activeQuestions = shuffled.slice(0, Math.min(selectedCount, shuffled.length));
-      currentQIndex = 0;
-      userScores = [0, 0, 0, 0, 0, 0];
-      showScreen("screen-quiz");
-      renderQuestion();
-    });
-
-    function renderQuestion() {
-      const q = activeQuestions[currentQIndex];
-      const total = activeQuestions.length;
-      const pct = Math.round((currentQIndex / total) * 100);
-
-      document.getElementById("quiz-counter").textContent = `Pergunta ${currentQIndex + 1} de ${total}`;
-      document.getElementById("quiz-percent").textContent = `${pct}%`;
-      document.getElementById("quiz-progress-fill").style.width = `${pct}%`;
-      document.getElementById("quiz-question").textContent = q.texto || q.pergunta || q.enunciado;
-
-      const optContainer = document.getElementById("quiz-options");
-      optContainer.innerHTML = "";
-
-      (q.opcoes || []).forEach(opt => {
-        const btn = document.createElement("button");
-        btn.className = "option-item";
-        btn.textContent = opt.texto;
-        btn.addEventListener("click", () => {
-          const pesos = opt.pesos || opt.pontos || [0, 0, 0, 0, 0, 0];
-          for (let i = 0; i < 6; i++) {
-            userScores[i] += (pesos[i] || 0);
-          }
-          currentQIndex++;
-          if (currentQIndex < total) {
-            renderQuestion();
-          } else {
-            finishQuiz();
-          }
+      document.querySelectorAll(".mode-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".mode-card").forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+          selectedCount = parseInt(card.dataset.count, 10) || 60;
         });
-        optContainer.appendChild(btn);
       });
-    }
 
-    function finishQuiz() {
-      const maxVal = Math.max(...userScores.map(Math.abs), 1);
-      const normUser = userScores.map(v => Math.max(0, Math.min(10, 5 + (v / maxVal) * 5)));
-
-      const ranked = ALL_STANDS.map(stand => {
-        const sv = normalizeStandVector(stand);
-        let distSq = 0;
-        for (let i = 0; i < 6; i++) {
-          distSq += Math.pow(normUser[i] - sv[i], 2);
+      function normalizeStandVector(stand) {
+        if (Array.isArray(stand.vetores) && stand.vetores.length === 6) {
+          return stand.vetores;
         }
-        const dist = Math.sqrt(distSq);
-        const sync = Math.max(45, Math.min(99, Math.round(100 - (dist / 24.5) * 55)));
-        return { stand, sync };
-      }).sort((a, b) => b.sync - a.sync);
-
-      const best = ranked[0];
-      currentResultStand = best.stand;
-
-      document.getElementById("res-sync").textContent = `Sincronia: ${best.sync}%`;
-      document.getElementById("res-name").textContent = best.stand.nome;
-      document.getElementById("res-meta").textContent = `Usuário: ${best.stand.usuario} • ${best.stand.parte} • Tipo: ${best.stand.tipo}`;
-      document.getElementById("res-desc").textContent = best.stand.descricao;
-
-      const st = best.stand.status || {};
-      const statsLabels = [
-        ["Poder", st.poder || "-"],
-        ["Velocidade", st.velocidade || "-"],
-        ["Alcance", st.alcance || "-"],
-        ["Durabilidade", st.durabilidade || "-"],
-        ["Precisão", st.precisao || "-"],
-        ["Potencial", st.potencial || "-"]
-      ];
-      document.getElementById("res-stats").innerHTML = statsLabels.map(([k, v]) => `
-        <div class="stat-box"><span>${k}</span><strong>${v}</strong></div>
-      `).join("");
-
-      document.getElementById("res-compat").innerHTML = ranked.slice(1, 4).map(r => `
-        <div class="compat-card">
-          <strong style="color:var(--gold);display:block;">${r.stand.nome} (${r.sync}%)</strong>
-          <small style="color:var(--text-muted);">${r.stand.usuario} • ${r.stand.parte}</small>
-        </div>
-      `).join("");
-
-      showScreen("screen-result");
-    }
-
-    document.getElementById("btn-restart-quiz").addEventListener("click", () => showScreen("screen-start"));
-
-    document.getElementById("btn-copy-result").addEventListener("click", () => {
-      if (!currentResultStand) return;
-      const txt = `Meu Stand é ${currentResultStand.nome} (${currentResultStand.parte}) - ${document.getElementById("res-sync").textContent}!`;
-      navigator.clipboard.writeText(txt);
-      alert("Resultado copiado!");
-    });
-
-    // ==========================================
-    // 3. INTEGRAÇÃO WIKI + LORE + RPG SEM MISERICÓRDIA
-    // ==========================================
-    const LORE_CENARIOS = {
-      "3": {
-        wikiTitle: "Stardust Crusaders",
-        regra: "Parte 3 (Stardust Crusaders, 1988-1989): Rota de viagem do Japão até o Cairo, Egito (desertos, hotéis, trens, navios, mercados árabes, mansão do DIO). Tecnologia final dos anos 80. NUNCA use Morioh."
-      },
-      "4": {
-        wikiTitle: "Diamond is Unbreakable",
-        regra: "Parte 4 (Diamond is Unbreakable, 1999): Cidade japonesa pacata de Morioh (escolas, estações de trem, restaurantes italianos, bairros residenciais, becos ocultos)."
-      },
-      "5": {
-        wikiTitle: "Golden Wind",
-        regra: "Parte 5 (Golden Wind, 2001): Itália (Nápoles, Veneza, Roma, ruínas romanas, trens de alta velocidade, operações da máfia Passione). NUNCA use Morioh."
-      },
-      "6": {
-        wikiTitle: "Stone Ocean",
-        regra: "Parte 6 (Stone Ocean, 2011): Prisão Green Dolphin Street na Flórida, EUA (celas, pátio, alas de segurança máxima, pântanos, Cabo Canaveral). NUNCA use Morioh."
-      },
-      "7": {
-        wikiTitle: "Steel Ball Run",
-        regra: "Parte 7 (Steel Ball Run, 1890): Velho Oeste e corrida a cavalo pelos Estados Unidos no século XIX (desertos, cânions, cidades de madeira, trilhos de trem a vapor, ZERO carros ou asfalto moderno). NUNCA use Morioh."
-      },
-      "8": {
-        wikiTitle: "JoJolion",
-        regra: "Parte 8 (JoJolion, 2011): Morioh alternativa pós-terremoto de 2011 (Olhos de Parede, pomar dos Higashikata, hospital universitário TG, costa litorânea)."
-      },
-      "9": {
-        wikiTitle: "The JOJOLands",
-        regra: "Parte 9 (The JOJOLands, década de 2020): Ilhas do Havaí, Oahu (praias, florestas tropicais, mansões luxuosas, estradas costeiras, comércio de Lava Rocks). NUNCA use Morioh."
+        if (stand.vetores && typeof stand.vetores === "object") {
+          const v = stand.vetores;
+          return [
+            v.combate || 5,
+            v.alcance || 5,
+            v.estrategia || 5,
+            v.suporte || 5,
+            v.caos || 5,
+            Math.round(((v.combate || 5) + (v.estrategia || 5)) / 2)
+          ];
+        }
+        return [5, 5, 5, 5, 5, 5];
       }
-    };
 
-    const wikiCache = {};
+      function startQuiz() {
+        const shuffled = [...allQuestions].sort(() => Math.random() - 0.5);
+        activeQuestions = shuffled.slice(0, Math.min(selectedCount, allQuestions.length));
+        currentIndex = 0;
+        userScores = [0, 0, 0, 0, 0, 0];
 
-    async function fetchJoJoWikiSummary(pageTitle, maxChars = 950) {
-      if (!pageTitle) return "";
-      const cleanKey = pageTitle.trim();
-      if (wikiCache[cleanKey] !== undefined) return wikiCache[cleanKey];
-
-      try {
-        const url = `https://jojowiki.com/api.php?action=query&prop=extracts&exintro=1&explaintext=1&titles=${encodeURIComponent(cleanKey)}&redirects=1&format=json&origin=*`;
-        const res = await fetch(url);
-        const data = await res.json();
-        const pages = data.query && data.query.pages;
-        if (!pages) {
-          wikiCache[cleanKey] = "";
-          return "";
-        }
-        const pageId = Object.keys(pages)[0];
-        if (pageId === "-1" || !pages[pageId].extract) {
-          wikiCache[cleanKey] = "";
-          return "";
-        }
-        const extract = pages[pageId].extract.replace(/\s+/g, " ").trim().slice(0, maxChars);
-        wikiCache[cleanKey] = extract;
-        return extract;
-      } catch (e) {
-        wikiCache[cleanKey] = "";
-        return "";
+        document.getElementById("home-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.remove("hidden");
+        renderQuestion();
       }
-    }
 
-    let rpgPlayerStand = null;
-    let rpgIsHumanZero = false;
-    let rpgEnemyStand = null;
-    let rpgCurrentPart = "3";
-    let rpgHistory = [];
-    let rpgDead = false;
-    let rpgTurns = 0;
-    let rpgSessionWins = 0;
+      function renderQuestion() {
+        const q = activeQuestions[currentIndex];
+        const total = activeQuestions.length;
+        const pct = Math.round((currentIndex / total) * 100);
 
-    let cachedWikiPlayer = "";
-    let cachedWikiEnemy = "";
-    let cachedWikiUniverse = "";
+        document.getElementById("q-counter").textContent = `Pergunta ${currentIndex + 1} de ${total}`;
+        document.getElementById("q-percent").textContent = `${pct}%`;
+        document.getElementById("q-progress").style.width = `${pct}%`;
+        document.getElementById("q-text").textContent = q.texto || q.pergunta || "";
 
-    const providerSelect = document.getElementById("rpg-provider");
-    const groqKeyInput = document.getElementById("rpg-groq-key");
-    const groqKeyBox = document.getElementById("groq-key-box");
+        const optsEl = document.getElementById("q-options");
+        optsEl.innerHTML = "";
 
-    groqKeyInput.value = localStorage.getItem("jojo_groq_key") || "";
-    groqKeyInput.addEventListener("input", () => {
-      localStorage.setItem("jojo_groq_key", groqKeyInput.value.trim());
-    });
+        (q.opcoes || []).forEach((op) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = op.texto;
+          btn.onclick = () => {
+            const pesos = op.pesos || op.vetores || [0, 0, 0, 0, 0, 0];
+            for (let i = 0; i < 6; i++) {
+              userScores[i] += pesos[i] || 0;
+            }
+            currentIndex++;
+            if (currentIndex < total) {
+              renderQuestion();
+            } else {
+              showResult();
+            }
+          };
+          optsEl.appendChild(btn);
+        });
+      }
 
-    providerSelect.addEventListener("change", () => {
-      groqKeyBox.style.display = providerSelect.value === "groq" ? "block" : "none";
-    });
+      function showResult() {
+        document.getElementById("quiz-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.remove("hidden");
 
-    function populateStandSelector() {
-      const sel = document.getElementById("rpg-stand-select");
-      sel.innerHTML = `<option value="HUMANO_ZERO">🧍 NENHUM (Humano Comum — Sobrevivência Extrema)</option>`;
-      ALL_STANDS.forEach((s, idx) => {
-        const opt = document.createElement("option");
-        opt.value = String(idx);
-        opt.textContent = `${s.nome} (${s.parte} • ${s.tipo})`;
-        sel.appendChild(opt);
+        const maxAbs = Math.max(...userScores.map((v) => Math.abs(v)), 1);
+        const normUser = userScores.map((v) => 5 + (v / maxAbs) * 5);
+
+        const ranked = allStands
+          .map((stand) => {
+            const sv = normalizeStandVector(stand);
+            let dist = 0;
+            for (let i = 0; i < 6; i++) {
+              dist += Math.pow(normUser[i] - (sv[i] ?? 5), 2);
+            }
+            const similarity = Math.max(62, Math.min(99, Math.round(100 - Math.sqrt(dist) * 2.4)));
+            return { stand, similarity };
+          })
+          .sort((a, b) => b.similarity - a.similarity);
+
+        const best = ranked[0];
+        const s = best.stand;
+
+        document.getElementById("res-sync").textContent = `Sincronia: ${best.similarity}%`;
+        document.getElementById("res-name").textContent = s.nome;
+        document.getElementById("res-meta").textContent = `Usuário: ${s.usuario || "Desconhecido"} • Parte ${s.parte} • Tipo: ${s.tipo || "Stand"}`;
+        document.getElementById("res-desc").textContent = s.descricao || "";
+
+        const st = s.status || {};
+        const statsMap = [
+          ["Poder", st.poder || "-"],
+          ["Velocidade", st.velocidade || "-"],
+          ["Alcance", st.alcance || "-"],
+          ["Durabilidade", st.durabilidade || "-"],
+          ["Precisão", st.precisao || "-"],
+          ["Potencial", st.potencial || "-"]
+        ];
+
+        document.getElementById("res-stats").innerHTML = statsMap
+          .map(([label, val]) => `<div class="stat-box"><span>${label}</span><strong>${val}</strong></div>`)
+          .join("");
+
+        document.getElementById("res-others").innerHTML = ranked
+          .slice(1, 4)
+          .map(
+            (r) => `<div class="res-item"><span><strong>${r.stand.nome}</strong> (Parte ${r.stand.parte})</span><span style="color:var(--gold);">${r.similarity}%</span></div>`
+          )
+          .join("");
+      }
+
+      document.getElementById("start-btn").addEventListener("click", startQuiz);
+      document.getElementById("restart-btn").addEventListener("click", () => {
+        document.getElementById("result-screen").classList.add("hidden");
+        document.getElementById("home-screen").classList.remove("hidden");
       });
-    }
 
-    function extractPartNumber(parteStr) {
-      const m = String(parteStr || "").match(/\d+/);
-      return m ? m[0] : "3";
-    }
-
-    function openRpgWithStand(standObj, isZero = false) {
-      showScreen("screen-rpg");
-      const sel = document.getElementById("rpg-stand-select");
-      const partSel = document.getElementById("rpg-part-select");
-
-      if (isZero) {
-        sel.value = "HUMANO_ZERO";
-      } else if (standObj) {
-        const idx = ALL_STANDS.findIndex(s => s.nome === standObj.nome);
-        if (idx >= 0) sel.value = String(idx);
-        partSel.value = extractPartNumber(standObj.parte);
-      }
-    }
-
-    document.getElementById("btn-direct-rpg").addEventListener("click", () => openRpgWithStand(ALL_STANDS[0], false));
-    document.getElementById("btn-zero-rpg").addEventListener("click", () => openRpgWithStand(null, true));
-    document.getElementById("btn-play-rpg-result").addEventListener("click", () => openRpgWithStand(currentResultStand, false));
-    document.getElementById("btn-back-home").addEventListener("click", () => showScreen("screen-start"));
-
-    function pickEnemyForPart(partNum, excludeName) {
-      const pool = ALL_STANDS.filter(s => extractPartNumber(s.parte) === partNum && s.nome !== excludeName);
-      const list = pool.length ? pool : ALL_STANDS.filter(s => s.nome !== excludeName);
-      return list[Math.floor(Math.random() * list.length)];
-    }
-
-    function updateHud() {
-      const hudStand = document.getElementById("hud-stand");
-      const hudStats = document.getElementById("hud-stats");
-      document.getElementById("hud-wins").textContent = String(rpgSessionWins);
-
-      if (rpgIsHumanZero || !rpgPlayerStand) {
-        hudStand.textContent = "Humano Comum (Sem Stand)";
-        hudStats.textContent = "Visão Espiritual: Nula | Vulnerabilidade: Mortal";
-      } else {
-        const st = rpgPlayerStand.status || {};
-        hudStand.textContent = `${rpgPlayerStand.nome} (${rpgPlayerStand.tipo})`;
-        hudStats.textContent = `Poder ${st.poder || "-"} | Vel ${st.velocidade || "-"} | Alc ${st.alcance || "-"}`;
-      }
-    }
-
-    function setCondition(cond) {
-      const el = document.getElementById("hud-cond");
-      el.className = "";
-      if (cond === "MORTO") {
-        el.textContent = "MORTO (FIM DE JOGO)";
-        el.classList.add("cond-morto");
-        rpgDead = true;
-        document.getElementById("rpg-input").disabled = true;
-        document.getElementById("rpg-send-btn").disabled = true;
-      } else if (cond === "CRITICO") {
-        el.textContent = "CRÍTICO (À BEIRA DA MORTE)";
-        el.classList.add("cond-critico");
-      } else if (cond === "FERIDO") {
-        el.textContent = "FERIDO";
-        el.classList.add("cond-ferido");
-      } else {
-        el.textContent = "ILESO";
-        el.classList.add("cond-ileso");
-      }
-    }
-
-    async function syncWikiContext() {
-      const badge = document.getElementById("wiki-sync-status");
-      badge.classList.remove("hidden");
-      badge.textContent = "Consultando JoJoWiki (Universo e Stands)...";
-
-      const loreObj = LORE_CENARIOS[rpgCurrentPart];
-      const [uWiki, pWiki, eWiki] = await Promise.all([
-        fetchJoJoWikiSummary(loreObj ? loreObj.wikiTitle : "", 850),
-        (!rpgIsHumanZero && rpgPlayerStand) ? fetchJoJoWikiSummary(rpgPlayerStand.nome, 950) : Promise.resolve(""),
-        rpgEnemyStand ? fetchJoJoWikiSummary(rpgEnemyStand.nome, 950) : Promise.resolve("")
-      ]);
-
-      cachedWikiUniverse = uWiki;
-      cachedWikiPlayer = pWiki;
-      cachedWikiEnemy = eWiki;
-
-      const countLoaded = [uWiki, pWiki, eWiki].filter(Boolean).length;
-      badge.textContent = `JoJoWiki sincronizada (${countLoaded} artigos ativos)`;
-    }
-
-    document.getElementById("rpg-start-session-btn").addEventListener("click", async () => {
-      if (!ALL_STANDS.length) return;
-
-      const selVal = document.getElementById("rpg-stand-select").value;
-      rpgCurrentPart = document.getElementById("rpg-part-select").value;
-      rpgHistory = [];
-      rpgDead = false;
-      rpgTurns = 0;
-      rpgSessionWins = 0;
-
-      if (selVal === "HUMANO_ZERO") {
-        rpgIsHumanZero = true;
-        rpgPlayerStand = null;
-      } else {
-        rpgIsHumanZero = false;
-        rpgPlayerStand = ALL_STANDS[parseInt(selVal, 10)];
-      }
-
-      rpgEnemyStand = pickEnemyForPart(rpgCurrentPart, rpgPlayerStand ? rpgPlayerStand.nome : "");
-      updateHud();
-      setCondition("ILESO");
-
-      const log = document.getElementById("rpg-log");
-      const modeLabel = rpgIsHumanZero ? "HUMANO COMUM (Sem Stand)" : rpgPlayerStand.nome;
-      log.innerHTML = `<em>Preparando ambientação da Parte ${rpgCurrentPart} com ${modeLabel}...</em>`;
-
-      await syncWikiContext();
-
-      await sendToMaster(
-        `Inicie a cena imediatamente na ambientação exata da Parte ${rpgCurrentPart}. Descreva onde estou e o primeiro indício sutil/anômalo da emboscada do inimigo oculto, sem revelar o nome nem a aparência do Stand inimigo.`
-      );
-    });
-
-    async function sendToMaster(playerMessage) {
-      const log = document.getElementById("rpg-log");
-      const input = document.getElementById("rpg-input");
-      const sendBtn = document.getElementById("rpg-send-btn");
-
-      input.disabled = true;
-      sendBtn.disabled = true;
-
-      const loreInfo = LORE_CENARIOS[rpgCurrentPart];
-
-      const playerBlock = rpgIsHumanZero
-        ? `IDENTIDADE DO JOGADOR: HUMANO COMUM SEM STAND.
-- Você NÃO pode ver nem tocar Stands diretamente; percebe apenas efeitos físicos no ambiente real.
-- Qualquer ataque direto de um Stand ofensivo mata você instantaneamente se você não fugir, se esconder ou usar o ambiente com inteligência.
-- DESPERTAR DE STAND: Se o jogador sobreviver a situações extremas ou encontrar/tocar um catalisador da época (Flecha Stand, Palma do Diabo na Parte 7, Olhos de Parede na Parte 8, Lava Rock na Parte 9), narre o despertar doloroso e termine a resposta com a tag [DESPERTOU].`
-        : `STAND DO JOGADOR: ${rpgPlayerStand.nome} (Usuário original: ${rpgPlayerStand.usuario}, Tipo: ${rpgPlayerStand.tipo})
-- Status: ${JSON.stringify(rpgPlayerStand.status)}
-- Descrição base: ${rpgPlayerStand.descricao}
-${cachedWikiPlayer ? `- Artigo Oficial JoJoWiki (${rpgPlayerStand.nome}): ${cachedWikiPlayer}` : ""}`;
-
-      const enemyBlock = `STAND INIMIGO OCULTO ATUAL: ${rpgEnemyStand.nome} (Usuário: ${rpgEnemyStand.usuario}, Tipo: ${rpgEnemyStand.tipo})
-- Status: ${JSON.stringify(rpgEnemyStand.status)}
-- Descrição base: ${rpgEnemyStand.descricao}
-${cachedWikiEnemy ? `- Artigo Oficial JoJoWiki (${rpgEnemyStand.nome}): ${cachedWikiEnemy}` : ""}`;
-
-      const systemPrompt = `Você é o Mestre implacável de um RPG de texto de JoJo's Bizarre Adventure.
-REGRAS ABSOLUTAS E SEM MISERICÓRDIA:
-1. AMBIENTAÇÃO OBRIGATÓRIA: ${loreInfo.regra}
-${cachedWikiUniverse ? `- Contexto Oficial da Saga (JoJoWiki): ${cachedWikiUniverse}` : ""}
-2. LIBERDADE TOTAL: O jogador pode escrever qualquer ação criativa, usar objetos do cenário, blefar ou explorar leis físicas.
-3. ZERO BARRA DE HP (MORTE INSTANTÂNEA): Se o jogador cometer um erro tático fatal, cair na armadilha letal do Stand inimigo ou ignorar as limitações do próprio poder, ELE MORRE NA HORA.
-4. FIDELIDADE CANÔNICA ESTRITA: Nunca invente danos físicos diretos ou mortes instantâneas para Stands que não possuem poder ofensivo direto (ex.: Survivor libera apenas 0,07V para causar fúria entre pessoas próximas, nunca eletrocuta ninguém; Hey Ya! apenas encoraja; Pearl Jam apenas cura). Se um Stand é indireto ou passivo, o perigo deve vir exclusivamente da mecânica real descrita na Wiki/descrição.
-5. MISTÉRIO ESTILO JOJO: No início do encontro, NÃO revele o nome, usuário nem aparência completa do Stand inimigo; deixe o jogador deduzir pelos fenômenos anômalos e pistas.
-6. ${playerBlock}
-7. ${enemyBlock}
-8. CONTROLE DE ESTADO (OBRIGATÓRIO NO FINAL DA RESPOSTA):
-   - Se o jogador morreu neste turno, termine com [MORTO].
-   - Se o jogador derrotou ou incapacitou o inimigo atual, termine com [VITORIA].
-   - Se o jogador era Humano Comum e despertou um Stand agora, termine com [DESPERTOU].
-   - Caso contrário, termine exatamente com [ILESO], [FERIDO] ou [CRITICO].
-9. Escreva no máximo 2 parágrafos curtos, tensos e diretos por turno.`;
-
-      rpgHistory.push({ role: "user", content: playerMessage });
-
-      const provider = providerSelect.value;
-      const groqKey = groqKeyInput.value.trim();
-
-      try {
-        let rawText = "";
-
-        if (provider === "groq" && groqKey) {
-          const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${groqKey}`
-            },
-            body: JSON.stringify({
-              model: "openai/gpt-oss-120b",
-              messages: [{ role: "system", content: systemPrompt }, ...rpgHistory],
-              temperature: 0.7
-            })
-          });
-
-          if (!res.ok) {
-            throw new Error(`Erro Groq: ${res.status}`);
-          }
-          const data = await res.json();
-          rawText = data.choices[0].message.content;
-        } else {
-          const res = await fetch("https://text.pollinations.ai/", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              messages: [{ role: "system", content: systemPrompt }, ...rpgHistory],
-              model: "openai"
-            })
-          });
-
-          if (!res.ok) {
-            throw new Error(`Erro Pollinations: ${res.status}`);
-          }
-          rawText = await res.text();
-        }
-
-        rpgTurns++;
-        rpgHistory.push({ role: "assistant", content: rawText });
-
-        const cleanText = rawText
-          .replace(/\[(ILESO|FERIDO|CRITICO|MORTO|VITORIA|DESPERTOU)\]/g, "")
-          .trim();
-
-        log.innerHTML += `\n\n<strong style="color:var(--gold);">Mestre:</strong> ${cleanText}`;
-        log.scrollTop = log.scrollHeight;
-
-        // Verifica Tags Especiais
-        if (rawText.includes("[DESPERTOU]") && rpgIsHumanZero) {
-          const awakened = pickEnemyForPart(rpgCurrentPart, rpgEnemyStand.nome);
-          rpgIsHumanZero = false;
-          rpgPlayerStand = awakened;
-          updateHud();
-          cachedWikiPlayer = await fetchJoJoWikiSummary(awakened.nome, 950);
-          log.innerHTML += `\n\n<span style="color:#c084fc;font-weight:bold;">★ DESPERTAR! Você manifestou o Stand: ${awakened.nome} (${awakened.tipo})!</span>`;
-          log.scrollTop = log.scrollHeight;
-        }
-
-        if (rawText.includes("[MORTO]")) {
-          setCondition("MORTO");
-          saveBattleRecord("death", cleanText.slice(0, 140));
-        } else if (rawText.includes("[VITORIA]")) {
-          rpgSessionWins++;
-          updateHud();
-          const defeatedName = rpgEnemyStand.nome;
-          saveBattleRecord("win", `Derrotou ${defeatedName} na Parte ${rpgCurrentPart}.`);
-
-          // Sorteia próximo inimigo da mesma Parte
-          rpgEnemyStand = pickEnemyForPart(rpgCurrentPart, defeatedName);
-          cachedWikiEnemy = await fetchJoJoWikiSummary(rpgEnemyStand.nome, 950);
-
-          log.innerHTML += `\n\n<span style="color:#4ade80;font-weight:bold;">🏆 VITÓRIA! ${defeatedName} foi derrotado! Você continua sua jornada na Parte ${rpgCurrentPart}...</span>`;
-          log.scrollTop = log.scrollHeight;
-        } else if (rawText.includes("[CRITICO]")) {
-          setCondition("CRITICO");
-        } else if (rawText.includes("[FERIDO]")) {
-          setCondition("FERIDO");
-        } else {
-          setCondition("ILESO");
-        }
-      } catch (err) {
-        rpgHistory.pop();
-        log.innerHTML += `\n\n<span style="color:#ef4444;">Falha na IA (${err.message}). Verifique sua chave Groq ou alterne para Pollinations.</span>`;
-        log.scrollTop = log.scrollHeight;
-      } finally {
-        if (!rpgDead) {
-          input.disabled = false;
-          sendBtn.disabled = false;
-          input.focus();
-        }
-      }
-    }
-
-    function handlePlayerAction() {
-      const input = document.getElementById("rpg-input");
-      const text = input.value.trim();
-      if (!text || rpgDead) return;
-
-      const log = document.getElementById("rpg-log");
-      log.innerHTML += `\n\n<strong style="color:#60a5fa;">Você:</strong> ${text}`;
-      log.scrollTop = log.scrollHeight;
-      input.value = "";
-      sendToMaster(text);
-    }
-
-    document.getElementById("rpg-send-btn").addEventListener("click", handlePlayerAction);
-    document.getElementById("rpg-input").addEventListener("keydown", e => {
-      if (e.key === "Enter") handlePlayerAction();
-    });
-
-    // ==========================================
-    // 4. HISTÓRICO DE PARTIDAS POR PARTE (localStorage)
-    // ==========================================
-    const HISTORY_KEY = "jojo_rpg_battle_history_v1";
-
-    function loadHistory() {
-      try {
-        return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveBattleRecord(outcome, summary) {
-      const list = loadHistory();
-      list.unshift({
-        date: new Date().toLocaleString("pt-BR"),
-        part: rpgCurrentPart,
-        outcome, // "win" | "death"
-        player: rpgIsHumanZero ? "Humano Comum" : (rpgPlayerStand ? rpgPlayerStand.nome : "-"),
-        enemy: rpgEnemyStand ? rpgEnemyStand.nome : "-",
-        turns: rpgTurns,
-        summary
+      document.getElementById("copy-btn").addEventListener("click", () => {
+        const name = document.getElementById("res-name").textContent;
+        const sync = document.getElementById("res-sync").textContent;
+        const meta = document.getElementById("res-meta").textContent;
+        navigator.clipboard?.writeText(`Meu Stand é ${name} (${sync}) — ${meta}`);
+        const btn = document.getElementById("copy-btn");
+        btn.textContent = "Copiado!";
+        setTimeout(() => (btn.textContent = "Copiar Resultado"), 1500);
       });
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 100)));
-    }
 
-    function renderHistoryScreen() {
-      const list = loadHistory();
-      const filterPart = document.getElementById("history-filter-part").value;
-
-      // Placar consolidado por Parte (3 a 9)
-      const parts = ["3", "4", "5", "6", "7", "8", "9"];
-      const summaryGrid = document.getElementById("history-part-summary");
-      summaryGrid.innerHTML = parts.map(p => {
-        const wins = list.filter(item => item.part === p && item.outcome === "win").length;
-        const deaths = list.filter(item => item.part === p && item.outcome === "death").length;
-        return `
-          <div class="part-stat-card">
-            <strong>Parte ${p}</strong>
-            <div style="font-size:0.85rem;">🏆 ${wins} &nbsp;|&nbsp; 💀 ${deaths}</div>
-          </div>
-        `;
-      }).join("");
-
-      const filtered = filterPart === "ALL" ? list : list.filter(i => i.part === filterPart);
-      const container = document.getElementById("history-records");
-
-      if (!filtered.length) {
-        container.innerHTML = `<p style="color:var(--text-muted);">Nenhum confronto registrado para este filtro ainda.</p>`;
-        return;
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initData);
+      } else {
+        initData();
       }
-
-      container.innerHTML = filtered.map(item => {
-        const isWin = item.outcome === "win";
-        return `
-          <div class="history-item ${isWin ? "win" : "death"}">
-            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-              <strong>${isWin ? "🏆 VITÓRIA" : "💀 MORTE LETAL"} • Parte ${item.part}</strong>
-              <small style="color:var(--text-muted);">${item.date} (${item.turns} turnos)</small>
-            </div>
-            <div><strong>Você:</strong> ${item.player} &nbsp;vs&nbsp; <strong>Inimigo:</strong> ${item.enemy}</div>
-            <div style="color:var(--text-muted);font-size:0.85rem;margin-top:4px;">${item.summary}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    document.getElementById("btn-toggle-history").addEventListener("click", () => {
-      renderHistoryScreen();
-      showScreen("screen-history");
-    });
-
-    document.getElementById("btn-close-history").addEventListener("click", () => {
-      showScreen("screen-rpg");
-    });
-
-    document.getElementById("history-filter-part").addEventListener("change", renderHistoryScreen);
-
-    document.getElementById("btn-clear-history").addEventListener("click", () => {
-      if (confirm("Apagar todo o histórico de vitórias e mortes?")) {
-        localStorage.removeItem(HISTORY_KEY);
-        renderHistoryScreen();
-      }
-    });
-
-    // Inicializa tudo ao carregar a página
-    window.addEventListener("DOMContentLoaded", initDatabases);
+    })();
   </script>
+
+  <!-- Motor do RPG Sandbox Infinito -->
+  <script src="rpg_engine.js"></script>
 </body>
 </html>
