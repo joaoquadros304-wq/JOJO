@@ -4,71 +4,77 @@
       wiki: "Stardust Crusaders",
       epoca: "1988-1989",
       local: "Rota de viagem do Japão até o Cairo, Egito (Tóquio, Hong Kong, Singapura, Índia, Paquistão, Mar Vermelho, Egito). NUNCA use Morioh.",
-      personagens: "Jotaro Kujo, Joseph Joestar, Muhammad Avdol, Noriaki Kakyoin, Jean Pierre Polnareff, Iggy, DIO, Enya, Hol Horse.",
+      personagensLista: ["Jotaro Kujo", "Joseph Joestar", "Muhammad Avdol", "Noriaki Kakyoin", "Jean Pierre Polnareff", "Iggy", "DIO", "Enya the Hag", "Hol Horse"],
+      personagensCanon: "Jotaro Kujo (estudante japonês alto de boné preto fundido ao cabelo e uniforme escolar), Joseph Joestar (idoso musculoso de chapéu fedora e prótese na mão esquerda), Muhammad Avdol (vidente egípcio alto com brincos e túnica), Noriaki Kakyoin (estudante ruivo com uniforme verde e brincos de cereja), Jean Pierre Polnareff (francês de cabelo prateado alto em cilindro), Iggy (cachorro Boston Terrier preto e branco que masca chiclete de café), DIO (vampiro loiro musculoso no Cairo).",
       catalisador: "a Flecha Stand de Enya"
     },
     "4": {
       wiki: "Diamond is Unbreakable",
       epoca: "1999",
       local: "Cidade costeira japonesa de Morioh (Trattoria Trussardi, Estação de Morioh, Colégio Budogaoka, Beco Fantasma, Cabo Boing-Boing).",
-      personagens: "Josuke Higashikata, Okuyasu Nijimura, Koichi Hirose, Rohan Kishibe, Jotaro Kujo, Tonio Trussardi, Yukako Yamagishi, Yoshikage Kira.",
+      personagensLista: ["Josuke Higashikata", "Okuyasu Nijimura", "Koichi Hirose", "Rohan Kishibe", "Jotaro Kujo", "Tonio Trussardi", "Yukako Yamagishi", "Yoshikage Kira"],
+      personagensCanon: "Josuke Higashikata (estudante japonês com topete pompadour clássico — fica furioso se insultarem o cabelo — e uniforme azul com âncora/coração), Okuyasu Nijimura (amigo impulsivo com cicatrizes faciais e uniforme azul com cifrões), Koichi Hirose (baixinho de cabelo prateado espetado), Rohan Kishibe (mangaká excêntrico com faixa verde na cabeça e brincos de pena), Tonio Trussardi (chef italiano impecável), Yoshikage Kira (assassino discreto de terno e gravata de caveiras).",
       catalisador: "a Flecha Stand de Keicho Nijimura ou Yoshihiro Kira"
     },
     "5": {
       wiki: "Golden Wind",
       epoca: "2001",
       local: "Itália (Nápoles, Capri, Pompeia, Florença, Veneza, Sardenha, Roma, Coliseu, máfia Passione). NUNCA use Morioh.",
-      personagens: "Giorno Giovanna, Bruno Bucciarati, Guido Mista, Narancia Ghirga, Leone Abbacchio, Pannacotta Fugo, Trish Una, Polpo, Risotto Nero, Diavolo.",
+      personagensLista: ["Giorno Giovanna", "Bruno Bucciarati", "Guido Mista", "Narancia Ghirga", "Leone Abbacchio", "Pannacotta Fugo", "Trish Una", "Risotto Nero", "Diavolo"],
+      personagensCanon: "Giorno Giovanna (jovem loiro de 15 anos com três rolinhos no cabelo e terno rosa/azul com abertura no peito), Bruno Bucciarati (líder de cabelo preto chanel e terno branco com zíperes), Guido Mista (atirador com gorro azul/vermelho e suéter listrado), Narancia Ghirga (jovem energético com bandana laranja), Leone Abbacchio (ex-policial alto de cabelo branco longo e batom escuro), Pannacotta Fugo (jovem de cabelo claro e terno cheio de furos), Trish Una (jovem de cabelo rosa), Diavolo (chefe oculto da Passione).",
       catalisador: "a Flecha Stand do Polpo ou a Flecha Requiem"
     },
     "6": {
       wiki: "Stone Ocean",
       epoca: "2011",
       local: "Prisão Green Dolphin Street em Port St. Lucie, Flórida, EUA (celas, pátio, fazenda, pântanos, Centro Espacial Kennedy). NUNCA use Morioh.",
-      personagens: "Jolyne Cujoh, Ermes Costello, Foo Fighters (F.F.), Weather Report, Narciso Anasui, Emporio Alnino, Enrico Pucci.",
+      personagensLista: ["Jolyne Cujoh", "Ermes Costello", "Foo Fighters", "Weather Report", "Narciso Anasui", "Emporio Alnino", "Enrico Pucci"],
+      personagensCanon: "Jolyne Cujoh (detenta de 19 anos com coques duplos e mechas verde-limão, tatuagem de borboleta/adaga no braço), Ermes Costello (detenta alta com tranças e adesivos de beijo nas bochechas), Foo Fighters / F.F. (colônia inteligente de PLÂNCTON que habita o corpo humano da prisioneira Atroe, mulher de cabelo verde curto e macacão da prisão — NUNCA é peixe, peixe-gato ou animal), Weather Report (homem silencioso com chapéu peludo branco parecido com nuvem), Narciso Anasui (homem de cabelo longo rosa e roupas em rede), Emporio Alnino (garoto de boné de beisebol que vive nos fantasmas da prisão), Enrico Pucci (padre de pele escura, cabelo branco estilizado e batina).",
       catalisador: "um Disco de Stand de Whitesnake ou fragmento da Flecha"
     },
     "7": {
       wiki: "Steel Ball Run",
       epoca: "1890 (Século XIX)",
-      local: "Corrida transcontinental a cavalo pelos Estados Unidos (San Diego, deserto do Arizona, Monument Valley, Kansas City, Chicago, Filadélfia, Nova York). Tecnologia de 1890 (cavalos, trens a vapor, revólveres; ZERO carros modernos ou Morioh).",
-      personagens: "Johnny Joestar, Gyro Zeppeli, Lucy Steel, Steven Steel, Diego Brando, Hot Pants, Mountain Tim, Wekapipo, Funny Valentine.",
+      local: "Corrida transcontinental a cavalo pelos Estados Unidos (San Diego, deserto do Arizona, Monument Valley, Kansas City, Chicago, Filadélfia, Nova York). Tecnologia estrita de 1890 (cavalos, trens a vapor, revólveres; ZERO carros, eletrônicos modernos ou Morioh).",
+      personagensLista: ["Johnny Joestar", "Gyro Zeppeli", "Lucy Steel", "Steven Steel", "Diego Brando", "Hot Pants", "Mountain Tim", "Funny Valentine"],
+      personagensCanon: "Johnny Joestar (ex-jóquei paraplégico com gorro azul estrelado e calça com estrelas), Gyro Zeppeli (executor napolitano com chapéu de aba larga, dentes de ouro 'NYO-HO' e duas esferas de aço na cintura), Lucy Steel (adolescente corajosa de cabelo loiro trançado), Diego Brando (jóquei britânico loiro ambicioso), Hot Pants (freira disfarçada de cavaleira com spray Cream Starter), Funny Valentine (Presidente dos EUA de cabelo loiro cacheado e traje rosa).",
       catalisador: "a Palma do Diabo (Devil's Palm) ou uma parte do Cadáver Santo"
     },
     "8": {
       wiki: "JoJolion",
       epoca: "2011",
       local: "Morioh alternativa pós-terremoto e tsunami de 2011 (Olhos de Parede, Pomar dos Higashikata, Hospital Universitário TG, Cafeteria Dois Dedos).",
-      personagens: "Josuke Higashikata (Gappy), Yasuho Hirose, Rai Mamezuku, Norisuke Higashikata IV, Jobin Higashikata, Tsurugi, Kei Nijimura, Toru.",
+      personagensLista: ["Josuke Higashikata (JoJolion)", "Yasuho Hirose", "Rai Mamezuku", "Norisuke Higashikata IV", "Jobin Higashikata", "Toru"],
+      personagensCanon: "Josuke Higashikata / Gappy (jovem com amnésia usando uniforme de marinheiro branco e quepe, com olhos divididos em duas cores e quatro testículos), Yasuho Hirose (estudante universitária de cabelo rosa curto), Rai Mamezuku (avaliador de frutas excêntrico que vive em um teleférico), Jobin Higashikata (herdeiro que coleciona besouros), Toru (jovem de cabelo afro/cogumelo e roupas com ursinhos).",
       catalisador: "os Olhos de Parede (Wall Eyes) ou a fruta Locacaca"
     },
     "9": {
       wiki: "The JOJOLands",
       epoca: "Década de 2020",
       local: "Ilhas do Havaí, principalmente Oahu e Ilha Grande (Honolulu, praias, florestas tropicais, mansões, vulcão Hualalai). NUNCA use Morioh.",
-      personagens: "Jodio Joestar, Dragona Joestar, Paco Laburantes, Usagi Alohaoe, Meryl Mei Qi, Charming Man, Rohan Kishibe, Lulu, Bobby Jean, Acca Howler.",
+      personagensLista: ["Jodio Joestar", "Dragona Joestar", "Paco Laburantes", "Usagi Alohaoe", "Meryl Mei Qi", "Charming Man", "Rohan Kishibe", "Acca Howler"],
+      personagensCanon: "Jodio Joestar (adolescente pragmático de 15 anos com tranças e moletom com estrela), Dragona Joestar (irmão mais velho de Jodio com estilo fashion tropical e tranças), Paco Laburantes (jovem musculoso ex-militar que rouba usando músculos), Usagi Alohaoe (jovem excêntrico de gorro com orelhas), Meryl Mei Qi (diretora da escola e chefe da gangue), Charming Man (nativo havaiano com pele que camufla como areia), Acca Howler (herdeiro bilionário da Howler Company).",
       catalisador: "as Rochas de Lava (Lava Rocks) ou exposição espiritual no Havaí"
     }
   };
 
-  const SAVE_KEY = "jojo_rpg_save_v6";
+  const SAVE_KEY = "jojo_rpg_save_v7";
   const HIST_KEY = "jojo_rpg_history_v6";
   const GROQ_KEY = "jojo_groq_key";
 
   let state = {
     active: false,
     parte: "4",
-    playerStand: null, // null = Humano Comum
+    playerStand: null,
     enemyStand: null,
     personaSecreta: "",
     inicioCustom: "",
-    status: "ILESO", // ILESO, FERIDO, CRITICO, MORTO
-    modoCena: "EXPLORACAO", // EXPLORACAO, COMBATE
+    status: "ILESO",
+    modoCena: "EXPLORACAO",
     vitorias: 0,
     turnos: 0,
-    arcosConcluidos: 0,
     marcos: [],
-    mensagens: [] // { role: 'user'|'assistant', content: string }
+    mensagens: []
   };
 
   let wikiCache = {};
@@ -124,6 +130,24 @@
     }
   }
 
+  async function buscarWikiPersonagensMencionados(textoJogador, parte) {
+    const lore = LORE_CENARIOS[parte];
+    if (!lore || !lore.personagensLista) return "";
+    const txtLower = textoJogador.toLowerCase();
+    const mencionados = lore.personagensLista.filter((nome) => {
+      const primeiroNome = nome.split(" ")[0].toLowerCase();
+      return txtLower.includes(nome.toLowerCase()) || (primeiroNome.length >= 4 && txtLower.includes(primeiroNome));
+    });
+    if (!mencionados.length) return "";
+    const resultados = await Promise.all(
+      mencionados.slice(0, 2).map(async (nome) => {
+        const resumo = await buscarWiki(nome);
+        return resumo ? `[JoJoWiki - ${nome}]: ${resumo}` : "";
+      })
+    );
+    return resultados.filter(Boolean).join(" | ");
+  }
+
   function salvarProgresso() {
     if (state.status === "MORTO") {
       localStorage.removeItem(SAVE_KEY);
@@ -149,7 +173,7 @@
       lista.unshift({
         data: new Date().toLocaleString("pt-BR"),
         parte: state.parte,
-        resultado: resultado, // "VITORIA" ou "MORTE"
+        resultado: resultado,
         playerStand: state.playerStand ? state.playerStand.nome : "Humano Comum (Sem Stand)",
         enemyStand: state.enemyStand ? state.enemyStand.nome : "Desconhecido",
         turnos: state.turnos,
@@ -160,9 +184,9 @@
   }
 
   function injetarEstilos() {
-    if (document.getElementById("jojo-rpg-v6-style")) return;
+    if (document.getElementById("jojo-rpg-v7-style")) return;
     const style = document.createElement("style");
-    style.id = "jojo-rpg-v6-style";
+    style.id = "jojo-rpg-v7-style";
     style.textContent = `
       .rpg-v6-launch-wrap {
         display: flex;
@@ -326,8 +350,8 @@
       <div class="rpg-v6-container">
         <div class="rpg-v6-top">
           <div>
-            <h2 style="margin:0;color:#f5d76e;font-size:20px;">ゴゴゴ JOJO SANDBOX RPG — HISTÓRIA INFINITA ゴゴゴ</h2>
-            <small style="color:#a78bfa;">Exploração livre • Sigilo & Persona • Diálogos canônicos • Morte instantânea em combate</small>
+            <h2 style="margin:0;color:#f5d76e;font-size:20px;">ゴゴゴ JOJO SANDBOX RPG — FIDELIDADE CANÔNICA ESTRITA ゴゴゴ</h2>
+            <small style="color:#a78bfa;">100% fiel ao mangá/JoJoWiki • Sigilo & Persona • História Infinita • Morte instantânea em combate</small>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="v6-toggle-hist" class="rpg-v6-btn rpg-v6-btn-dark">📜 Histórico & Mortes</button>
@@ -405,7 +429,7 @@
         </div>
 
         <div id="rpg-v6-log">
-          <div class="msg-sys">Configure sua Parte, Persona (ou Incógnita Total) e clique em "Iniciar Nova Jornada". Você pode escrever ações e diálogos do tamanho que quiser.</div>
+          <div class="msg-sys">Configure sua Parte, Persona (ou Incógnita Total) e clique em "Iniciar Nova Jornada". O Mestre segue rigorosamente o cânone de JoJo.</div>
         </div>
 
         <div class="rpg-v6-action-bar">
@@ -542,7 +566,7 @@
         body: JSON.stringify({
           model: "openai/gpt-oss-120b",
           messages: [{ role: "system", content: systemPrompt }, ...historicoRecente],
-          temperature: 0.75
+          temperature: 0.45
         })
       });
       if (!res.ok) throw new Error(`Erro Groq (${res.status})`);
@@ -572,6 +596,7 @@
     const wikiSaga = await buscarWiki(lore.wiki);
     const wikiPlayer = state.playerStand ? await buscarWiki(state.playerStand.nome) : "";
     const wikiEnemy = state.enemyStand ? await buscarWiki(state.enemyStand.nome) : "";
+    const wikiNpcs = await buscarWikiPersonagensMencionados(textoJogador, state.parte);
 
     const infoPersona = state.personaSecreta
       ? `PERSONA SECRETA DO JOGADOR: "${state.personaSecreta}". REGRA DE SIGILO: Nenhum NPC ou inimigo sabe o nome, passado ou intenções do jogador por telepatia. Se o jogador omitir o nome, der um nome falso ou blefar, os personagens reagem com desconfiança realista (estilo JoJo) e só descobrem a verdade se o jogador revelar ou se um Stand investigador descobrir.`
@@ -580,7 +605,7 @@
     const infoPlayerStand = state.playerStand
       ? `STAND DO JOGADOR: ${state.playerStand.nome} (${state.playerStand.tipo}) | Status: ${JSON.stringify(
           state.playerStand.status
-        )} | Habilidade: ${state.playerStand.descricao} ${wikiPlayer ? "| Wiki: " + wikiPlayer : ""}`
+        )} | Habilidade: ${state.playerStand.descricao} ${wikiPlayer ? "| JoJoWiki Oficial: " + wikiPlayer : ""}`
       : `CONDIÇÃO DO JOGADOR: HUMANO COMUM SEM STAND. Ele NÃO enxerga nem fere Stands diretamente (só vê efeitos físicos no ambiente). Porém, se ele sobreviver a situações extremas ou encontrar ${lore.catalisador}, você pode despertar um Stand latente nele incluindo a tag [DESPERTOU] ao final da resposta.`;
 
     const infoEnemyStand = state.enemyStand
@@ -588,38 +613,44 @@
           state.enemyStand.nome
         } (Usuário: ${state.enemyStand.usuario}, ${state.enemyStand.tipo}) | Status: ${JSON.stringify(
           state.enemyStand.status
-        )} | Habilidade: ${state.enemyStand.descricao} ${wikiEnemy ? "| Wiki: " + wikiEnemy : ""}`
+        )} | Habilidade: ${state.enemyStand.descricao} ${wikiEnemy ? "| JoJoWiki Oficial: " + wikiEnemy : ""}`
       : "";
 
     const marcosTexto = state.marcos.length
       ? `MEMÓRIA DE MARCOS E RELACIONAMENTOS DA CAMPANHA: ${state.marcos.slice(-15).join(" | ")}`
       : "MEMÓRIA DE MARCOS: Início da jornada.";
 
-    const systemPrompt = `Você é o Mestre narrador de um RPG Sandbox de JoJo's Bizarre Adventure (estilo Hirohiko Araki).
+    const systemPrompt = `Você é o Mestre narrador de um RPG Sandbox de JoJo's Bizarre Adventure (obra de Hirohiko Araki).
 
-1. UNIVERSO E AMBIENTAÇÃO OBRIGATÓRIA:
+=== REGRA ZERO: FIDELIDADE CANÔNICA ABSOLUTA (PROIBIDO INVENTAR) ===
+1. Siga RIGOROSAMENTE a aparência, gênero, espécie, personalidade e habilidades reais de cada personagem e Stand conforme o mangá/anime de Hirohiko Araki e a JoJoWiki.
+2. NUNCA invente mutações, formas animais ou aparências bizarras que não existem no cânone (exemplo: Foo Fighters / F.F. é uma colônia de plâncton habitando o corpo feminino de Atroe, NUNCA um peixe-gato ou criatura flutuante inventada; Iggy é um cão Boston Terrier; Jotaro é um humano comum, etc.).
+3. Respeite estritamente as especificações oficiais dos personagens da Parte ${state.parte}:
+   ${lore.personagensCanon}
+   ${wikiNpcs ? "Dados extras da JoJoWiki sobre personagens citados: " + wikiNpcs : ""}
+4. NUNCA invente poderes ou danos letais fora da descrição oficial de um Stand (ex.: Survivor libera apenas 0,07V para causar fúria, nunca eletrocuta ninguém; Hey Ya! só dá conselhos).
+
+=== 1. UNIVERSO E AMBIENTAÇÃO OBRIGATÓRIA ===
 - Parte ${state.parte} (${lore.wiki}) • Época: ${lore.epoca}.
 - Locais e Geografia: ${lore.local}
-- Personagens Canônicos Presentes no Mundo: ${lore.personagens}
 ${wikiSaga ? "- Referência Oficial da Saga (JoJoWiki): " + wikiSaga : ""}
 
-2. LIBERDADE TOTAL, WORLDBUILDING E DIÁLOGOS:
+=== 2. LIBERDADE TOTAL, WORLDBUILDING E DIÁLOGOS ===
 - Esta é uma história RAMIFICADA E INFINITA. Nunca force uma luta imediata se o jogador estiver explorando, investigando pistas ou conversando.
 - Interprete os personagens canônicos com suas personalidades, trejeitos e falas autênticas. Permita alianças, blefes, investigação de vilões principais e vida cotidiana bizarra.
 - Se o jogador derrotar um inimigo ou até o vilão principal da Parte, a história NÃO acaba: registre o feito e continue o mundo aberto indefinidamente conforme as escolhas dele.
 
-3. SIGILO E PERSONA:
+=== 3. SIGILO E PERSONA ===
 - ${infoPersona}
 
-4. FICHAS E REGRAS DE COMBATE SEM MISERICÓRDIA:
+=== 4. FICHAS E REGRAS DE COMBATE SEM MISERICÓRDIA ===
 - ${infoPlayerStand}
 - ${infoEnemyStand}
-- FIDELIDADE CANÔNICA ESTRITA: Nunca invente danos letais para Stands passivos ou sem poder ofensivo direto (ex.: Survivor libera apenas 0,07V para causar raiva, nunca eletrocuta ninguém; Hey Ya! só dá conselhos).
-- ZERO BARRA DE HP EM COMBATE: Quando uma batalha realmente começar, erros táticos graves ou cair na condição letal de um Stand ofensivo sem contramedida causam MORTE INSTANTÂNEA.
+- ZERO BARRA DE HP EM COMBATE: Quando uma batalha realmente começar, erros táticos graves ou cair na condição letal real de um Stand ofensivo sem contramedida causam MORTE INSTANTÂNEA.
 
-5. ${marcosTexto}
+=== 5. ${marcosTexto} ===
 
-6. TAGS OBRIGATÓRIAS NO FINAL DE TODA RESPOSTA:
+=== 6. TAGS OBRIGATÓRIAS NO FINAL DE TODA RESPOSTA ===
 Escreva exatamente uma tag de estado: [ILESO], [FERIDO], [CRITICO] ou [MORTO].
 Escreva também a tag de cena: [EXPLORACAO] ou [COMBATE].
 Se o jogador derrotar/incapacitar o inimigo atual, adicione [VITORIA].
@@ -632,7 +663,6 @@ Se algo importante aconteceu (novo aliado, pista descoberta, vilão derrotado, m
     try {
       const respostaBruta = await chamarIA(systemPrompt, janelaHistorico);
 
-      // Extrai tags
       const isMorto = respostaBruta.includes("[MORTO]");
       const isCritico = respostaBruta.includes("[CRITICO]");
       const isFerido = respostaBruta.includes("[FERIDO]");
@@ -790,7 +820,6 @@ Se algo importante aconteceu (novo aliado, pista descoberta, vilão derrotado, m
         modoCena: "EXPLORACAO",
         vitorias: 0,
         turnos: 0,
-        arcosConcluidos: 0,
         marcos: [],
         mensagens: []
       };
@@ -798,15 +827,15 @@ Se algo importante aconteceu (novo aliado, pista descoberta, vilão derrotado, m
       document.getElementById("rpg-v6-log").innerHTML = "";
       adicionarLog(
         "sys",
-        `Iniciando história livre na Parte ${parte} (${
+        `Iniciando história canônica na Parte ${parte} (${
           persona ? "Persona secreta definida" : "Incógnita Total"
         })...`
       );
       atualizarHUD();
 
       const promptAbertura = inicio
-        ? `Comece a cena exatamente com esta premissa do jogador: "${inicio}". Estabeleça o clima, os detalhes do ambiente da Parte ${parte} e quem está por perto sem forçar combate imediato.`
-        : `Crie uma cena inicial atmosférica e cotidiana na Parte ${parte}, apresentando o cenário, um ou dois personagens canônicos por perto e um gancho de mistério, sem forçar combate imediato.`;
+        ? `Comece a cena exatamente com esta premissa do jogador: "${inicio}". Estabeleça o clima, os detalhes reais do ambiente da Parte ${parte} e quem está por perto seguindo estritamente o cânone sem forçar combate imediato.`
+        : `Crie uma cena inicial atmosférica e cotidiana na Parte ${parte}, apresentando o cenário real, um ou dois personagens canônicos por perto com suas aparências oficiais do mangá e um gancho de mistério, sem forçar combate imediato.`;
 
       processarTurno(promptAbertura, true);
     };
@@ -858,8 +887,7 @@ Se algo importante aconteceu (novo aliado, pista descoberta, vilão derrotado, m
 
   function injetarBotoesNaPagina() {
     injetarEstilos();
-    // 1. Botões na tela inicial (caso ainda não existam)
-    const startBtn = document.getElementById("start-btn") || Array.from(document.querySelectorAll("button")).find((b) => b.textContent.includes("INICIAR AVALIAÇÃO"));
+    const startBtn = document.getElementById("start-btn") || Array.from(document.querySelectorAll("button")).find((b) => b.textContent.toUpperCase().includes("INICIAR AVALIAÇÃO"));
     if (startBtn && startBtn.parentElement && !document.getElementById("v6-home-btns")) {
       const wrap = document.createElement("div");
       wrap.id = "v6-home-btns";
@@ -873,7 +901,6 @@ Se algo importante aconteceu (novo aliado, pista descoberta, vilão derrotado, m
       document.getElementById("v6-open-zero").onclick = () => abrirModalRPG(null, true);
     }
 
-    // 2. Botão na tela de resultado do teste
     const observer = new MutationObserver(() => {
       const texto = document.body.innerText;
       if ((texto.includes("Sincronia:") || texto.includes("Refazer Teste")) && !document.getElementById("v6-result-rpg-btn")) {
